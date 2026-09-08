@@ -24,7 +24,8 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="muscle/[id]" options={{ title: '训练部位' }} />
-        <Stack.Screen name="exercise/[id]" options={{ title: '动作' }} />
+        <Stack.Screen name="exercise/[id]/index" options={{ title: '动作' }} />
+        <Stack.Screen name="exercise/[id]/learn" options={{ title: '开始学习' }} />
         <Stack.Screen name="equipment/[id]" options={{ title: '器械' }} />
       </Stack>
     </ThemeProvider>

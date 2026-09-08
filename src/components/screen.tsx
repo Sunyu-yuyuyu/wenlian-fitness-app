@@ -12,10 +12,13 @@ export function Screen({ children, contentContainerStyle, ...props }: PropsWithC
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[
         {
+          alignSelf: 'center',
           flexGrow: 1,
           gap: spacing.lg,
+          maxWidth: 720,
           padding: spacing.md,
           paddingBottom: spacing.xxl,
+          width: '100%',
         },
         contentContainerStyle,
       ]}

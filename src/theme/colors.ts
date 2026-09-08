@@ -33,9 +33,14 @@ export const colors = {
     default: '#2F6F57',
   })!,
   accentSurface: Platform.select({
-    ios: Color.ios.systemGreen,
+    ios: Color.ios.tertiarySystemFill,
     android: Color.android.dynamic.primaryContainer,
     default: '#E4F1EA',
+  })!,
+  mutedSurface: Platform.select({
+    ios: Color.ios.tertiarySystemFill,
+    android: Color.android.dynamic.surfaceContainerHigh,
+    default: '#EEF1EC',
   })!,
   onAccent: '#FFFFFF',
 } as const;
