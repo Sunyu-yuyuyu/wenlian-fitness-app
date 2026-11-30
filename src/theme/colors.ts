@@ -42,5 +42,10 @@ export const colors = {
     android: Color.android.dynamic.surfaceContainerHigh,
     default: '#EEF1EC',
   })!,
+  warning: Platform.select({
+    ios: Color.ios.systemRed,
+    android: Color.android.dynamic.error,
+    default: '#B42318',
+  })!,
   onAccent: '#FFFFFF',
 } as const;

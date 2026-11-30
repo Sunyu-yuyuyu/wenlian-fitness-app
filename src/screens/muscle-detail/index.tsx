@@ -1,7 +1,8 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/screen';
+import { NativeButton } from '@/components/native-button';
 import { ThemedText } from '@/components/themed-text';
 import { exercises } from '@/data';
 import { colors, spacing } from '@/theme';
@@ -10,6 +11,7 @@ import { findMuscle } from '@/utils/content';
 import { ExerciseCard } from './exercise-card';
 
 export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
+  const router = useRouter();
   const muscle = findMuscle(muscleId);
 
   if (!muscle) {
@@ -18,6 +20,7 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
         <Stack.Screen options={{ title: '训练部位' }} />
         <ThemedText variant="title">内容暂时找不到</ThemedText>
         <ThemedText variant="body">请返回上一页，重新选择训练部位。</ThemedText>
+        <NativeButton label="返回人体图" onPress={() => router.dismissTo('/explore')} />
       </Screen>
     );
   }
@@ -31,7 +34,7 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
       <Stack.Screen options={{ title: muscle.name }} />
 
       <View style={{ gap: spacing.sm }}>
-        <ThemedText variant="title">先从一个稳定的推胸动作开始</ThemedText>
+        <ThemedText variant="title">{muscle.name}</ThemedText>
         <ThemedText variant="body" style={{ color: colors.secondaryLabel }}>
           {muscle.briefDescription}
         </ThemedText>
@@ -39,16 +42,12 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
 
       <View style={{ gap: spacing.sm }}>
         <ThemedText variant="headline">适合新手的动作</ThemedText>
-        <ThemedText variant="subhead">第一个动作已经准备好，先学它就够了。</ThemedText>
+        <ThemedText variant="subhead">挑一个手边有条件做的就好。</ThemedText>
       </View>
 
       <View style={{ gap: spacing.md }}>
         {recommendedExercises.map((exercise) => (
-          <ExerciseCard
-            key={exercise.id}
-            exercise={exercise}
-            available={exercise.id === 'seated-machine-chest-press'}
-          />
+          <ExerciseCard key={exercise.id} exercise={exercise} />
         ))}
       </View>
     </Screen>

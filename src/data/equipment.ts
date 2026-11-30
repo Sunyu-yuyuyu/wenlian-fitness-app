@@ -1,29 +1,51 @@
-import type { Equipment } from '@/types/content';
+import type { Equipment, EquipmentCategory } from '@/types/content';
 
-export const equipment: Equipment[] = [
-  {
-    id: 'seated-chest-press-machine',
-    name: '坐姿推胸机',
-    aliases: ['推胸机', '坐姿胸推机', '练胸机器'],
-    category: 'machine',
-    targetMuscles: ['chest'],
-    recognitionTips: [
-      '有一张带靠背的座椅。',
-      '座椅两侧各有一个胸部高度附近的握把。',
-      '大多数机型旁边有一列带插销的配重片。',
-    ],
-    adjustmentSteps: [
-      '先把配重插销放在较轻的一档。',
-      '找到座椅下方或侧面的调节把手。',
-      '让握把大约与胸中部同高。',
-    ],
-    usageSteps: [
-      '坐稳后让背部贴住靠垫。',
-      '双脚踩稳，握住两侧把手。',
-      '向前推出，然后缓慢回程。',
-    ],
-    exerciseIds: ['seated-machine-chest-press'],
-    defaultExerciseId: 'seated-machine-chest-press',
-    imageAssetId: null,
-  },
+import { exercises } from './exercises';
+
+const stations: [id: string, name: string, category: EquipmentCategory][] = [
+  ['seated-chest-press-machine', '坐姿推胸机', 'machine'],
+  ['incline-press-machine', '上斜推胸机', 'machine'],
+  ['pec-deck-machine', '蝴蝶机', 'machine'],
+  ['dumbbells', '哑铃', 'free-weight'],
+  ['flat-bench', '平板训练凳', 'support'],
+  ['lat-pulldown-machine', '高位下拉机', 'machine'],
+  ['cable-row-station', '低位绳索划船机', 'cable'],
+  ['chest-supported-row-machine', '带胸垫划船机', 'machine'],
+  ['assisted-pull-up-machine', '辅助引体机', 'machine'],
+  ['shoulder-press-machine', '肩推机', 'machine'],
+  ['adjustable-bench', '可调靠背凳', 'support'],
+  ['lateral-raise-machine', '侧平举机', 'machine'],
+  ['cable-station', '龙门架', 'cable'],
+  ['preacher-bench', '牧师凳', 'support'],
+  ['seated-dip-machine', '坐姿双杠下压机', 'machine'],
+  ['crunch-machine', '卷腹机', 'machine'],
+  ['exercise-mat', '防滑训练垫', 'support'],
+  ['hip-thrust-machine', '臀推机', 'machine'],
+  ['hip-abduction-machine', '髋外展机', 'machine'],
+  ['seated-leg-press-machine', '坐姿腿举机', 'machine'],
+  ['leg-extension-machine', '腿屈伸机', 'machine'],
+  ['hack-squat-machine', '哈克深蹲机', 'machine'],
+  ['kettlebell', '壶铃', 'free-weight'],
+  ['seated-leg-curl-machine', '坐姿腿弯举机', 'machine'],
+  ['prone-leg-curl-machine', '俯卧腿弯举机', 'machine'],
+  ['standing-calf-machine', '站姿提踵机', 'machine'],
+  ['seated-calf-machine', '坐姿提踵机', 'machine'],
 ];
+
+export const equipment: Equipment[] = stations.map(([id, name, category]) => {
+  const lessons = exercises.filter((exercise) => exercise.equipmentIds.includes(id));
+  const first = lessons[0];
+  return {
+    id,
+    name,
+    category,
+    aliases: id === 'seated-chest-press-machine' ? ['推胸机', '坐姿胸推机', '练胸机器'] : [],
+    targetMuscles: [...new Set(lessons.flatMap((lesson) => lesson.primaryMuscles))],
+    recognitionTips: [first.recognition],
+    adjustmentSteps: [first.steps[0].instruction],
+    usageSteps: first.steps.slice(1).map((step) => step.instruction),
+    exerciseIds: lessons.map((lesson) => lesson.id),
+    defaultExerciseId: first.id,
+    imageAssetId: null,
+  };
+});

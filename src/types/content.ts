@@ -24,6 +24,16 @@ export interface DeepKnowledgeItem {
   body: string;
 }
 
+export interface ExerciseStep {
+  instruction: string;
+  caution?: string;
+}
+
+export interface ExerciseSource {
+  name: string;
+  url: `https://${string}`;
+}
+
 export interface Exercise {
   id: string;
   name: string;
@@ -34,12 +44,15 @@ export interface Exercise {
   difficulty: Difficulty;
   recommendedSets: number;
   recommendedRepRange: RepRange;
-  steps: string[];
+  doseUnit: 'reps' | 'reps-per-side' | 'seconds';
+  recognition: string;
+  steps: ExerciseStep[];
   commonMistakes: string[];
   weightGuide: string[];
   alternativeExerciseIds: string[];
   demoMedia: DemoMedia | null;
   deepKnowledge: DeepKnowledgeItem[];
+  sources: ExerciseSource[];
 }
 
 export interface Equipment {
