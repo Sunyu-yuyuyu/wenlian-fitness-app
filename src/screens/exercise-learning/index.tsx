@@ -1,21 +1,36 @@
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { BulletList } from '@/components/bullet-list';
+import { ExerciseAnglePicker } from '@/components/exercise-angle-picker';
 import { ExerciseCautions, exerciseStopNote } from '@/components/exercise-cautions';
+import { ExerciseFigure } from '@/components/exercise-figure';
 import { NativeButton } from '@/components/native-button';
 import { Screen } from '@/components/screen';
 import { SectionCard } from '@/components/section-card';
 import { ThemedText } from '@/components/themed-text';
+import { findExerciseIllustrations, type ExerciseAngle } from '@/data/exercise-illustrations';
+import { exerciseForStation } from '@/data/reviewed/attachment-variant';
 import { colors, radius, spacing } from '@/theme';
-import { findExercise } from '@/utils/content';
+import { findRegion } from '@/data/anatomy/regions';
+import { findEquipment, findExercise } from '@/utils/content';
 
-export function ExerciseLearningScreen({ exerciseId }: { exerciseId: string }) {
+export function ExerciseLearningScreen({
+  exerciseId,
+  initialAngle,
+}: {
+  exerciseId: string;
+  initialAngle?: ExerciseAngle;
+}) {
   const router = useRouter();
+  const { region, from, station } = useLocalSearchParams();
+  const equipment = typeof station === 'string' ? findEquipment(station) : undefined;
+  const origin = findRegion(region);
   const [stepIndex, setStepIndex] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
-  const exercise = findExercise(exerciseId);
+  const [selectedAngle, setAngle] = useState(initialAngle);
+  const exercise = exerciseForStation(findExercise(exerciseId), station);
 
   if (!exercise || exercise.steps.length === 0) {
     return (
@@ -35,8 +50,8 @@ export function ExerciseLearningScreen({ exerciseId }: { exerciseId: string }) {
         <ThemedText>下次想试时，可以先从能控制的范围开始。</ThemedText>
         <View style={{ gap: spacing.sm }}>
           <NativeButton
-            label="回到部位动作列表"
-            onPress={() => router.dismissTo({
+            label={equipment ? '回到' + equipment.name : from === 'workout' ? '回到我的训练计划' : origin ? `回到${origin.name}动作列表` : '回到部位动作列表'}
+            onPress={() => router.dismissTo(equipment ? { pathname: '/equipment/[id]', params: { id: equipment.id } } : from === 'workout' ? '/workout' : origin ? { pathname: from === 'home' ? '/' : '/explore', params: { region: origin.id } } : {
               pathname: '/muscle/[id]', params: { id: exercise.primaryMuscles[0] },
             })}
           />
@@ -50,6 +65,11 @@ export function ExerciseLearningScreen({ exerciseId }: { exerciseId: string }) {
   }
 
   const step = exercise.steps[stepIndex];
+  const gallery = findExerciseIllustrations(exercise, station);
+  // Show the most informative angle for this pose until the user chooses an angle.
+  const angle = selectedAngle ?? (gallery?.compareSideStartAndRearMove && step.illustration === 'move' ? 'rear' : 'side');
+  const illustrations = gallery?.[angle] ?? gallery?.side;
+  const illustration = step.illustration && illustrations?.[step.illustration];
   const isLastStep = stepIndex === exercise.steps.length - 1;
 
   return (
@@ -71,7 +91,16 @@ export function ExerciseLearningScreen({ exerciseId }: { exerciseId: string }) {
 
       <SectionCard>
         {stepIndex === 0 && <ThemedText variant="subhead">{exercise.recognition}</ThemedText>}
+        {stepIndex === 0 && exercise.review && exercise.review.start !== step.instruction && <ThemedText>{exercise.review.start}</ThemedText>}
+        {stepIndex === 0 && equipment?.review && <ThemedText>{equipment.name}：{equipment.review.guide}</ThemedText>}
         <ThemedText variant="title" selectable>{step.instruction}</ThemedText>
+        {gallery && illustrations && illustration && (
+          <>
+            <ExerciseAnglePicker gallery={gallery} value={angle} onChange={setAngle} />
+            <ExerciseFigure description={exercise.name + illustrations.view} illustration={illustration} />
+          </>
+        )}
+        {step.illustration === 'move' && <ThemedText variant="subhead">{exercise.breathing}</ThemedText>}
         {step.caution && <ExerciseCautions items={[step.caution]} />}
       </SectionCard>
 

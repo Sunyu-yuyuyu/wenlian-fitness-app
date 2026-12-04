@@ -15,5 +15,6 @@ const unitLabels = {
 
 export function formatExerciseDose(exercise: Exercise) {
   const { min, max } = exercise.recommendedRepRange;
+  if (!exercise.recommendedSets) return '组次待补充';
   return `${exercise.recommendedSets} 组 · ${min}–${max} ${unitLabels[exercise.doseUnit]}`;
 }

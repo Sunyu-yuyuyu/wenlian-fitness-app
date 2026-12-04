@@ -33,7 +33,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#F7F8F5"
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true

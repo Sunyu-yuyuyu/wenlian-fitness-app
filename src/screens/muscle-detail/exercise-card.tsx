@@ -5,12 +5,13 @@ import { View } from 'react-native';
 import { LinkPressable } from '@/components/link-pressable';
 import { ThemedText } from '@/components/themed-text';
 import { colors, radius, spacing } from '@/theme';
+import type { RegionId } from '@/data/anatomy/regions';
 import type { Exercise } from '@/types/content';
 import { difficultyLabels, formatExerciseDose } from '@/utils/exercise-dose';
 
-export function ExerciseCard({ exercise }: { exercise: Exercise }) {
+export function ExerciseCard({ exercise, regionId, fromHome }: { exercise: Exercise; regionId?: RegionId; fromHome?: boolean }) {
   return (
-    <Link href={{ pathname: '/exercise/[id]', params: { id: exercise.id } }} asChild>
+    <Link href={{ pathname: '/exercise/[id]', params: { id: exercise.id, ...(regionId && { region: regionId }), ...(fromHome && { from: 'home' }) } }} asChild>
       <LinkPressable style={{
         backgroundColor: colors.card,
         borderColor: colors.separator,
@@ -23,7 +24,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           <View style={{ flex: 1, gap: spacing.xs }}>
             <ThemedText variant="headline">{exercise.name}</ThemedText>
             <ThemedText variant="subhead">
-              {difficultyLabels[exercise.difficulty]} · {formatExerciseDose(exercise)}
+              {difficultyLabels[exercise.difficulty]} · {formatExerciseDose(exercise)}{regionId && exercise.anatomy.emphasis.includes(regionId) ? ' · 重点练习' : ''}
             </ThemedText>
           </View>
           <SymbolView

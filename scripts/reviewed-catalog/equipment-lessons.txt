@@ -1,0 +1,33 @@
+eq-056-lesson-1|56|器械上拉|back|lats|teres-major|肩伸|背靠座垫，上臂抵稳摆臂，握住把手|沿弧线把上臂向躯干拉近，再控制摆臂返回|不要用屈肘和挺腰拖动摆臂
+eq-058-lesson-1|58,60|器械支撑弯举|biceps|biceps brachialis|brachioradialis|屈肘|选弯举模式，调座使肘对准转轴，上臂贴垫|屈肘提起握把，缓慢伸肘回起点|不要抬肘或借背部摆动
+eq-059-lesson-1|59,60|坐姿器械伸肘|triceps|triceps-long triceps-medial triceps-lateral|wrist-flexors|伸肘|选伸肘模式，上臂稳定受托，双手握稳|保持肩部稳定，伸肘推把，再缓慢还原|不要让肘尖离开支撑位置
+eq-061-lesson-1|61|斜轨腿举|quads|vastus-medialis vastus-lateralis rectus-femoris glute-max|adductors|伸膝伸髋|背臀贴靠垫，全脚掌踩滑车踏板，试好保险位|推稳滑车并解锁，屈髋膝至骨盆仍贴垫；蹬伸后重新挂稳|避免在底部抬臀或顶端猛烈锁膝
+eq-062-lesson-1|62|背靠肩垫的杠杆深蹲|quads|vastus-medialis vastus-lateralis glute-max|adductors|伸膝伸髋|背靠护垫、双肩入垫，双脚踩实|承重后解锁，沿摆臂弧线屈膝下蹲，再平稳蹬起并复锁|不要用脚尖承重
+eq-063-lesson-1|63|面向器械做杠杆深蹲|quads|glute-max vastus-medialis vastus-lateralis|adductors erectors|杠杆深蹲|按反向模式面向垫，握稳扶把，肩部承托负荷|按机身图解除限位，屈髋膝下降，再蹬地站起挂稳|不要在未标注反向模式的器械上照做
+eq-064-lesson-1|64|钟摆深蹲|quads|vastus-medialis vastus-lateralis glute-max|adductors|伸膝伸髋|背肩靠垫，站稳踏板并确认安全挂点|承托摆臂后下蹲，在可控深度蹬起，确认摆臂落回挂点|避免在最低点反弹
+eq-068-lesson-1|68|臀腿挺身|hamstrings|biceps-femoris semitendinosus semimembranosus glute-max|erectors|屈膝及伸髋|固定双脚，调节膝和大腿支撑位置，双手收在胸前|从屈膝支撑位慢慢伸膝降低躯干，再屈膝收回，保持髋部可控|不要折腰猛甩躯干
+eq-068-lesson-2|68|反向伸髋|glutes|glute-max|erectors biceps-femoris|伸髋|腹部和骨盆在平台上受支撑，握把，双腿自然垂下|由髋部带动腿向后抬至身体连成一线，再慢慢下降|不要把腿甩到身体上方
+eq-069-lesson-1|69|负重踝背屈|calves|tibialis||踝背屈|足跟支稳，让前脚背接触轻阻力杆|足跟留在支撑上，向上勾起前脚掌，再慢慢放下|避免甩膝带动重物
+eq-070-lesson-1|70|近伸膝位水平蹬式提踵|calves|gastroc-medial gastroc-lateral soleus||踝跖屈|坐稳靠垫，前脚掌抵踏面，膝保留余量|前脚掌向前蹬，把足跟推高，再受控让足跟回到起点|不要用屈伸膝盖推整个平台
+eq-072-lesson-1|72+35|上斜杠铃卧推|chest|pec-clavicular|delt-anterior triceps-long triceps-lateral triceps-medial|上斜推|上背贴斜垫，脚踩实，请保护者辅助出杠|缓降到上胸舒适位置，稳稳推回，再确认杠铃落入两侧挂钩|避免取杠时双肩离垫
+eq-087-lesson-1|87|借体重滚压大腿或小腿肌腹|calves|||滚压辅助|坐在垫上用双手支撑，将泡沫轴放在小腿肌腹下|移动身体使滚筒缓慢滚过肌腹，随时用手脚减压，再换侧|避开骨突、关节和疼痛点
+eq-090-lesson-1|90|双杖式下拉|back|lats triceps-long rectus-abdominis|glute-max|滑雪拉动|面对滑雪机，双手握把，双脚踩实，手抬至舒适高位|略屈膝并折髋，两手向髋旁拉下，再随回绳站起抬手|不要失控放绳或后仰
+eq-091-lesson-1|91|手脚交替攀爬|quads|vastus-lateralis vastus-medialis glute-max|lats wrist-flexors|交替攀爬|握稳把手，双足踏实，躯干靠近立柱|交替向下踩踏并随动上下移把，先小步，再逐渐减速停稳|不要在踏板移动时跳下
+eq-096-lesson-1|96+39|安全杠深蹲|quads|vastus-lateralis vastus-medialis glute-max|adductors erectors|下蹲与起立|肩垫靠稳上背，双手握前把，在设好保护杆的架内出杠|脚掌踩实后屈膝下蹲；在可控深度站起，走回挂钩|不要把前把向下硬拉或让垫压颈
+eq-098-lesson-1|98|抱袋起立|glutes|glute-max vastus-medialis vastus-lateralis|erectors biceps|伸髋伸膝|把轻沙袋贴近身体，屈髋膝双臂抱牢|蹬地站起，袋贴在胸腹前；屈髋膝缓慢放下|避免圆背猛拽或将袋抛向脸部
+eq-098-lesson-2|98|胸前抱袋行走|glutes|glute-max vastus-medialis vastus-lateralis|erectors biceps|负重步行|站稳后在胸腹前抱住轻袋，保持视线清楚|迈短步平稳前行，停稳后屈髋膝把袋放在地面|不要让沙袋遮住视野
+eq-101-lesson-1|101|反向哈克深蹲|quads|vastus-medialis vastus-lateralis glute-max|adductors erectors|斜轨蹲起|按双向机型指引面向肩架，双足踏稳，肩部承托|解锁滑车，屈髋膝缓降；蹬起后两侧复锁再离开|不要套用普通单向哈克机的挂钩操作
+eq-052-lesson-1|52+33,13|绳索髋外展|glutes|glute-med glute-min|external-oblique|髋外展|绑带扣好，身体侧对低滑轮，站稳近侧腿并扶稳|让远侧腿向侧面移开，在身体仍直立时停住并慢慢收回|不要转腰或把脚向前踢
+eq-078-lesson-1|78+35|地雷管深蹲|quads|vastus-medialis vastus-lateralis glute-max|adductors|伸膝伸髋|双手托住固定杠的活动端，置于胸前并站稳|抱稳杠端蹲下，沿杠端弧线起立，稳住再放回|避免杠端压在喉部
+eq-079-lesson-1|79|悬挂辅助深蹲|quads|vastus-medialis vastus-lateralis glute-max|wrist-flexors|辅助蹲起|面对固定点，双手握把站稳，两带等长|屈髋膝下蹲，双腿发力站起，双手仅辅助平衡|不要后倒并让全身体重突然拉紧带子
+eq-079-lesson-2|79|悬挂屈膝|core|rectus-abdominis|external-oblique|支撑收膝|双脚进入低位脚环，双手撑地，肩在腕上|保持躯干可控，把双膝收向胸腹下方，缓慢伸腿|不要塌腰或靠带子来回摆荡
+eq-086-lesson-1|86|球上卷腹|core|rectus-abdominis|external-oblique internal-oblique|躯干屈曲|腰背受球面支撑，双足踩稳，双手交叉胸前|肋骨朝骨盆靠近，把肩胛微微抬离球面，然后缓慢回落|不要猛拉颈部或让球从身下滚走
+eq-088-lesson-1|88|向后拖行|quads|vastus-medialis vastus-lateralis|glute-max soleus|负阻后退步行|面对装好拖带的雪橇，握紧并后移至带张紧|观察身后净空，小步交替向后走，逐步减速后放松牵引|倒走前清空跑道，避免绳索绊脚
+eq-057-lesson-1|57|站姿器械平举|shoulders|delt-middle|trap-upper|肩外展|按平举模式固定摆臂，站稳，两手握把，肩放松|两侧上臂向外抬至舒适高度，停稳后缓慢放下|不要晃动躯干甩起把手
+eq-051-lesson-1|51+33,13|单臂推胸|chest|pec-sternocostal pec-clavicular|triceps-long delt-anterior|水平推|背向滑轮，分腿站稳，一手握胸旁把手|向前推至肘部接近伸直，身体保持朝前，缓慢回收后换手|不要转腰追握把
+eq-078-lesson-2|78+35|地雷管划船|back|lats rhomboids trap-middle|biceps erectors|水平拉|确认杠尾锁在底座，跨站杠上，髋后移并握稳杠端握位|肘向后拉，使活动端靠近上腹，保持背部位置缓慢下放|避免用腰部弹起杠铃
+eq-080-lesson-1|80+40|弹力带辅助引体|back|lats|biceps brachialis|垂直拉|确认使用支持辅助引体的长带，借踏台按说明连接横杆并固定膝部|握稳横杆，屈肘拉起躯干，再缓慢下放；结束时先回到踏台|防止长带从支撑点滑脱回弹
+eq-080-lesson-2|80|弹力带肩外旋|shoulders|cuff-external|delt-posterior|肩外旋|屈肘贴身，工作手在远离固定点的一侧握带|让前臂从腹前向外转动，肘保持原位，再控制带子回到起点|不要转动整个躯干
+eq-080-lesson-3|80|弹力带髋外展|glutes|glute-med glute-min|external-oblique|髋外展|将环带套在双踝上方，一手扶稳，双脚平行|让一腿向外侧移动，保持骨盆稳定，缓慢收回再换边|不要靠倾斜身体把腿甩高
+eq-081-lesson-1|81|双臂落绳|shoulders|delt-anterior lats|rectus-abdominis glute-max|双臂波浪|两手握住固定好的绳端，髋膝微屈站稳|双手同时举起，再同步向下带动绳端，减幅停稳|不要在地面湿滑或锚点松动时进行
+eq-057-lesson-2|57|站姿器械后束飞鸟|shoulders|delt-posterior|rhomboids trap-middle cuff-external|肩水平外展|仅选机身图示的后束飞鸟模式。空载调起始角度，双脚踩稳，按图俯身，保持躯干有支撑，双手握住两侧手柄|肘微屈并维持角度，向两侧打开上臂至舒适位置；不耸肩，控制手柄慢慢合回，等配重落稳再离开|不要借腰摆动拉开手柄；若机型没有该模式，请勿反向套用其他模式

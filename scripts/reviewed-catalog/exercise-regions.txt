@@ -1,0 +1,56 @@
+EX-070|pec-sternocostal pec-clavicular delt-anterior pec-abdominal|triceps-long triceps-medial triceps-lateral
+EX-071|pec-sternocostal pec-clavicular delt-anterior pec-abdominal|triceps-long triceps-medial triceps-lateral
+EX-072|pec-sternocostal pec-clavicular delt-anterior pec-abdominal|triceps-long triceps-medial triceps-lateral
+EX-073|pec-sternocostal pec-clavicular pec-abdominal|delt-anterior triceps-long triceps-medial triceps-lateral
+EX-074|pec-sternocostal pec-clavicular pec-abdominal|delt-anterior triceps-long triceps-medial triceps-lateral
+EX-075|delt-posterior lats trap-middle|erectors biceps brachialis wrist-flexors
+EX-076|delt-posterior lats trap-middle|biceps wrist-flexors
+EX-077|delt-posterior lats trap-middle|erectors biceps wrist-flexors
+EX-078|rhomboids trap-middle|wrist-flexors
+EX-079|erectors glute-max|biceps-femoris semitendinosus semimembranosus
+EX-080|delt-anterior|pec-sternocostal pec-clavicular triceps-long triceps-medial triceps-lateral pec-abdominal
+EX-081|cuff-external|delt-posterior
+EX-082|subscapularis|pec-sternocostal pec-clavicular lats pec-abdominal
+EX-083|delt-posterior cuff-external|rhomboids trap-middle
+EX-084|delt-anterior|delt-middle
+EX-085|biceps|brachialis wrist-flexors
+EX-086|biceps|brachialis wrist-flexors
+EX-087|triceps-long triceps-medial triceps-lateral|wrist-flexors
+EX-088|biceps brachialis brachioradialis|
+EX-089|wrist-flexors|
+EX-090|wrist-flexors wrist-extensors|
+EX-091|rectus-abdominis|internal-oblique external-oblique
+EX-092|rectus-abdominis|external-oblique internal-oblique
+EX-093|rectus-abdominis|external-oblique internal-oblique
+EX-094|external-oblique internal-oblique|
+EX-095|rectus-abdominis external-oblique internal-oblique|
+EX-096|glute-med|glute-max
+EX-097|glute-med glute-min|glute-max
+EX-098|glute-max|adductors rectus-femoris vastus-lateralis vastus-medialis
+EX-099|glute-max|erectors adductors biceps-femoris semitendinosus semimembranosus
+EX-100|erectors glute-max biceps-femoris semitendinosus semimembranosus|wrist-flexors adductors
+EX-101|glute-max adductors rectus-femoris vastus-lateralis vastus-medialis|erectors
+EX-102|glute-max adductors rectus-femoris vastus-lateralis vastus-medialis|
+EX-103|glute-max adductors rectus-femoris vastus-lateralis vastus-medialis|
+EX-104|glute-max rectus-femoris vastus-lateralis vastus-medialis|adductors
+EX-105|biceps-femoris semitendinosus semimembranosus|glute-max
+EX-106|biceps-femoris semitendinosus semimembranosus|glute-max
+EX-107|glute-max adductors rectus-femoris vastus-lateralis vastus-medialis|biceps-femoris semitendinosus semimembranosus
+EX-108|adductors|rectus-abdominis external-oblique internal-oblique
+EX-109|soleus gastroc-medial gastroc-lateral|
+EX-110|erectors glute-max|wrist-flexors adductors biceps-femoris semitendinosus semimembranosus rectus-femoris vastus-lateralis vastus-medialis
+EX-111|wrist-flexors external-oblique internal-oblique glute-max trap-upper|erectors rectus-abdominis rectus-femoris vastus-lateralis vastus-medialis
+EX-112|erectors glute-max|wrist-flexors adductors biceps-femoris semitendinosus semimembranosus
+EX-113|delt-anterior|triceps-long triceps-medial triceps-lateral
+EX-114|glute-max rectus-femoris vastus-lateralis vastus-medialis|adductors gastroc-medial gastroc-lateral soleus
+EX-115|glute-max adductors rectus-femoris vastus-lateralis vastus-medialis gastroc-medial gastroc-lateral soleus|delt-anterior
+EX-116|pec-sternocostal pec-clavicular delt-anterior pec-abdominal|triceps-long triceps-medial triceps-lateral
+EX-117|lats rectus-abdominis external-oblique internal-oblique|delt-anterior glute-max
+EX-118|trap-lower|trap-middle
+EX-119|erectors|delt-anterior glute-max
+EX-120|pec-sternocostal pec-clavicular pec-abdominal|delt-anterior triceps-long triceps-medial triceps-lateral
+EX-121|lats rhomboids trap-middle|delt-posterior biceps brachialis
+EX-122|glute-max rectus-femoris vastus-lateralis vastus-medialis|adductors
+EX-123|biceps-femoris semitendinosus semimembranosus|gastroc-medial gastroc-lateral
+EX-124|delt-anterior delt-posterior|
+EX-125|lats rhomboids trap-middle|biceps wrist-flexors

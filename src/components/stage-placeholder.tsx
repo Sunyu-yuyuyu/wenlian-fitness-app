@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/screen';
@@ -8,10 +9,12 @@ export function StagePlaceholder({
   title,
   description,
   stage,
+  children,
 }: {
   title: string;
   description: string;
   stage: string;
+  children?: ReactNode;
 }) {
   return (
     <Screen>
@@ -25,6 +28,7 @@ export function StagePlaceholder({
         </ThemedText>
       </View>
 
+      {children}
       <View
         style={{
           backgroundColor: colors.card,

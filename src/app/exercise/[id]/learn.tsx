@@ -8,6 +8,7 @@ export function generateStaticParams() {
 }
 
 export default function ExerciseLearningRoute() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  return <ExerciseLearningScreen key={id} exerciseId={id} />;
+  const { id, angle } = useLocalSearchParams<{ id: string; angle?: string }>();
+  const initialAngle = angle === 'side' || angle === 'rear' ? angle : undefined;
+  return <ExerciseLearningScreen key={id} exerciseId={id} initialAngle={initialAngle} />;
 }

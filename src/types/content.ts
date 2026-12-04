@@ -1,3 +1,8 @@
+import type { RegionId } from '../data/anatomy/regions';
+import type { ExerciseTargets } from '../data/anatomy/exercise-targets';
+
+import type { ExistingReview, ReviewedStation } from '../data/reviewed/types';
+
 export type BodySide = 'front' | 'back';
 
 export type Difficulty = 'beginner-friendly' | 'beginner' | 'intermediate' | 'advanced';
@@ -6,7 +11,13 @@ export type EquipmentCategory =
   | 'machine'
   | 'free-weight'
   | 'cable'
-  | 'support';
+  | 'support'
+  | 'dumbbell'
+  | 'bodyweight'
+  | 'cardio'
+  | 'rack'
+  | 'attachment'
+  | 'functional';
 
 export interface RepRange {
   min: number;
@@ -27,6 +38,7 @@ export interface DeepKnowledgeItem {
 export interface ExerciseStep {
   instruction: string;
   caution?: string;
+  illustration?: 'setup' | 'start' | 'move';
 }
 
 export interface ExerciseSource {
@@ -35,18 +47,23 @@ export interface ExerciseSource {
 }
 
 export interface Exercise {
+  review?: ExistingReview;
+  anatomy: ExerciseTargets;
   id: string;
   name: string;
   aliases: string[];
   primaryMuscles: string[];
   secondaryMuscles: string[];
   equipmentIds: string[];
+  equipmentOptions: string[][];
   difficulty: Difficulty;
   recommendedSets: number;
   recommendedRepRange: RepRange;
   doseUnit: 'reps' | 'reps-per-side' | 'seconds';
   recognition: string;
   steps: ExerciseStep[];
+  correction: string;
+  breathing: string;
   commonMistakes: string[];
   weightGuide: string[];
   alternativeExerciseIds: string[];
@@ -56,6 +73,10 @@ export interface Exercise {
 }
 
 export interface Equipment {
+  review?: ReviewedStation;
+  englishName: string;
+  audience: string;
+  attachments: { name: string; guide: string }[];
   id: string;
   name: string;
   aliases: string[];
@@ -66,7 +87,13 @@ export interface Equipment {
   usageSteps: string[];
   exerciseIds: string[];
   defaultExerciseId: string;
-  imageAssetId: string | null;
+  description: string;
+  imageSource: number;
+  primaryRegions: RegionId[];
+  secondaryRegions: RegionId[];
+  bodyParts: string[];
+  safety: string[];
+  searchTerms: string[];
 }
 
 export interface Muscle {

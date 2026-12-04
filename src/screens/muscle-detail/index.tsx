@@ -29,6 +29,7 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
     .map((id) => exercises.find((exercise) => exercise.id === id))
     .filter((exercise) => exercise !== undefined);
 
+  const additional = exercises.filter(e => muscle.allExerciseIds.includes(e.id) && !muscle.recommendedExerciseIds.includes(e.id));
   return (
     <Screen>
       <Stack.Screen options={{ title: muscle.name }} />
@@ -50,6 +51,10 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
           <ExerciseCard key={exercise.id} exercise={exercise} />
         ))}
       </View>
+      {additional.length > 0 && <View style={{ gap: spacing.md }}>
+        <ThemedText variant="headline">更多动作</ThemedText>
+        {additional.map(e => <ExerciseCard key={e.id} exercise={e} />)}
+      </View>}
     </Screen>
   );
 }

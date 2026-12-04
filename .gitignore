@@ -6,6 +6,7 @@ node_modules/
 # Expo
 .expo/
 dist/
+.netlify/
 web-build/
 expo-env.d.ts
 
@@ -13,6 +14,7 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
@@ -31,7 +33,11 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
 
 # typescript
 *.tsbuildinfo
