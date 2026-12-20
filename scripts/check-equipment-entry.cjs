@@ -11,7 +11,8 @@ async function check(browser, width, base) {
   const link = name => page.getByRole('link', { name, exact: true });
   const search = page.getByRole('textbox', { name: '搜索器械或动作' });
   await page.goto(base, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: /我面前有一台不会用的机器/ }).click();
+  await button('快捷入口').click();
+  await button('认识器械').click();
   await search.fill('下拉');
   await link('高位下拉机').waitFor();
   await page.getByRole('button', { name: /^背部 [1-9]\d*$/ }).click();
@@ -25,6 +26,7 @@ async function check(browser, width, base) {
   await page.goBack();
   await link('窄距对握高位下拉').click();
   await button('加入训练计划').click();
+  await button('确认加入').click();
   await link('查看我的训练计划 →').waitFor();
   await button('开始学习').click();
   while (await button('下一步').isVisible()) await button('下一步').click();
@@ -35,6 +37,7 @@ async function check(browser, width, base) {
   await page.goto(new URL('/workout', base).href, { waitUntil: 'networkidle' });
   await link('窄距对握高位下拉 →').waitFor();
   await button('移除窄距对握高位下拉').click();
+  await button('确认移除').click();
   await page.getByText(/从器械或肌肉地图选择动作/).waitFor();
   await page.goto(new URL('/equipment', base).href, { waitUntil: 'networkidle' });
   await search.fill('trap bar');

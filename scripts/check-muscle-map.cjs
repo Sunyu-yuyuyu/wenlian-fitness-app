@@ -141,3 +141,23 @@ for (const stage of ['start', 'move']) {
   hashes.add(hash);
 }
 console.log('已确认清单校验通过：%d 项器械、%d 张动作卡。含附件和哑铃变式共 %d 张动作图。', stationCards.length, exerciseCards.length, hashes.size);
+
+const { firstVisitIds, firstChecks, learningNote, easierStarts } = require('../src/data/learning-guidance.ts');
+const { muscles } = require('../src/data/muscles.ts');
+const { formatExerciseDose } = require('../src/utils/exercise-dose.ts');
+const catalog = new Map(exercises.map(e => [e.id, e]));
+for (const id of [...firstVisitIds, ...muscles.flatMap(m => m.recommendedExerciseIds), ...Object.values(easierStarts)]) {
+  assert.equal(catalog.get(id)?.difficulty, 'beginner-friendly', id + ' 不应作为基础入口');
+}
+for (const id of [...Object.keys(easierStarts), ...Object.keys(firstChecks)]) assert(catalog.has(id), id);
+for (const id of firstVisitIds) assert(firstChecks[id], id + ' 缺少试做检查');
+for (const e of exercises) {
+  if (e.difficulty === 'advanced') assert(learningNote(e) && easierStarts[e.id], e.id);
+  if (!e.recommendedSets) assert(!/待补充|0 组/.test(formatExerciseDose(e)));
+  assert(!e.steps.some(step => /常见错误：(防止|避免|避开|不要|倒走前)/.test(step.caution ?? '')), e.id);
+}
+for (const [id, wrong] of [['eq-051-lesson-1', '侧平举'], ['eq-052-lesson-1', '后踢'], ['eq-088-lesson-1', '推杆']]) {
+  assert(!catalog.get(id).steps[0].caution.includes(wrong), id);
+}
+console.log('入门检查 %d 项，前置提示 %d 项，基础练习链接 %d 项。', Object.keys(firstChecks).length,
+  exercises.filter(e => learningNote(e)).length, Object.keys(easierStarts).length);

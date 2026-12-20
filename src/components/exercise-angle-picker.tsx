@@ -1,49 +1,21 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
 import type { ExerciseAngle, ExerciseIllustrationSet } from '@/data/exercise-illustrations';
-import { colors, radius, spacing } from '@/theme';
+import { styles as s } from '@/theme/dashboard';
+import { ui } from '@/theme/exercise';
 
-const angles = ['side', 'rear'] as const;
-
-export function ExerciseAnglePicker({
-  value,
-  onChange,
-  gallery,
-}: {
+export function ExerciseAnglePicker({ value, onChange, gallery }: {
   value: ExerciseAngle;
   gallery: ExerciseIllustrationSet;
   onChange: (angle: ExerciseAngle) => void;
 }) {
   if (!gallery.rear) return null;
-  return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="示意图视角" style={{ flexDirection: 'row', gap: spacing.sm }}>
-      {angles.map((id) => {
-        const selected = id === value;
-        return (
-          <Pressable
-            key={id}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: selected }}
-            aria-checked={selected}
-            onPress={() => onChange(id)}
-            style={({ pressed }) => ({
-              flex: 1,
-              minHeight: 44,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: radius.md,
-              borderCurve: 'continuous',
-              borderWidth: 1,
-              borderColor: selected ? colors.accent : colors.separator,
-              backgroundColor: selected ? colors.accentSurface : colors.card,
-              opacity: pressed ? 0.72 : 1,
-            })}
-          >
-            <ThemedText variant={selected ? 'headline' : 'body'}>{gallery[id]?.view}</ThemedText>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+  return <View accessibilityRole="radiogroup" accessibilityLabel="示意图视角" style={[s.switch, ui.picker]}>
+    {(['side', 'rear'] as const).map(id =>
+      <Pressable key={id} accessibilityRole="radio" accessibilityState={{ checked: id === value }}
+        aria-checked={id === value} onPress={() => onChange(id)}
+        style={({ pressed }) => [s.switchItem, ui.angle, id === value && s.selected, pressed && s.pressed]}>
+        <Text style={[s.option, ui.center, id === value && s.selectedText]}>{gallery[id]?.view}</Text>
+      </Pressable>)}
+  </View>;
 }

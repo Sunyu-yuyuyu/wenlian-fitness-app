@@ -1,222 +1,190 @@
-import { Collapsible, Host, Text as NativeText } from '@expo/ui';
-import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
+import { useQueryReady } from '@/utils/use-query-ready';
 import { BulletList } from '@/components/bullet-list';
 import { ExerciseAnglePicker } from '@/components/exercise-angle-picker';
 import { ExerciseCautions, exerciseStopNote } from '@/components/exercise-cautions';
 import { ExerciseFigure } from '@/components/exercise-figure';
-import { NativeButton } from '@/components/native-button';
-import { Screen } from '@/components/screen';
-import { SectionCard } from '@/components/section-card';
-import { ThemedText } from '@/components/themed-text';
-import { findExerciseIllustrations, type ExerciseAngle, type ExerciseIllustration } from '@/data/exercise-illustrations';
+import { ExerciseButton, ExerciseHeading, ExerciseIcon, ExercisePage } from '@/components/exercise-page';
+import { Glass } from '@/components/glass';
+import { PlanEditor } from '@/components/plan-editor';
 import { findRegion } from '@/data/anatomy/regions';
+import { findExerciseIllustrations, type ExerciseAngle } from '@/data/exercise-illustrations';
+import { byLearningLevel, easierStarts, learningNote, levelOrder } from '@/data/learning-guidance';
 import { exerciseForStation } from '@/data/reviewed/attachment-variant';
-import { colors, radius, spacing, typography } from '@/theme';
-import { findEquipment, findExercise, findMuscle } from '@/utils/content';
-import { useTrainingPlan } from '@/utils/training-plan';
-import { difficultyLabels, formatExerciseDose } from '@/utils/exercise-dose';
+import { styles as s } from '@/theme/dashboard';
+import { ui } from '@/theme/exercise';
+import { findEquipment, findExercise } from '@/utils/content';
+import { planDose, useFavorites, useTrainingPlan } from '@/utils/training-plan';
+
+import { ExerciseOverview, regionNames } from './overview';
 
 export function ExerciseDetailScreen({ exerciseId }: { exerciseId: string }) {
   const router = useRouter();
   const plan = useTrainingPlan();
-  const { region, from, station } = useLocalSearchParams();
+  const [editing, setEditing] = useState(false);
+  const entry = plan.items?.find(item => item.id === exerciseId);
+  const favorites = useFavorites();
+  const saved = favorites.ids?.includes(exerciseId);
+  const { region, from, station: source } = useLocalSearchParams();
+  const base = findExercise(exerciseId);
+  const ready = useQueryReady();
+  const station = ready && typeof source === 'string' && base?.equipmentIds.includes(source) ? source : undefined;
   const origin = findRegion(region);
   const [isKnowledgeOpen, setIsKnowledgeOpen] = useState(false);
   const [selectedAngle, setAngle] = useState<ExerciseAngle>();
-  const exercise = exerciseForStation(findExercise(exerciseId), station);
+  const exercise = exerciseForStation(base, station);
 
-  if (!exercise) {
-    return (
-      <Screen>
-        <Stack.Screen options={{ title: '动作' }} />
-        <ThemedText variant="title">内容暂时找不到</ThemedText>
-        <NativeButton label="返回人体图" onPress={() => router.dismissTo('/explore')} />
-      </Screen>
-    );
-  }
+  if (!exercise) return <ExercisePage title="动作" fallback="/explore">{() => <>
+    <Text style={s.title}>内容暂时找不到</Text>
+    <ExerciseButton label="返回人体图" onPress={() => router.dismissTo('/explore')} />
+  </>}</ExercisePage>;
 
   const originParams = origin ? { region: origin.id, ...(from === 'home' && { from }) } : {};
   const entryParams = typeof station === 'string' && findEquipment(station) ? { station } :
-    from === 'workout' ? { from } : originParams;
-  const muscle = findMuscle(exercise.primaryMuscles[0]);
+    from === 'workout' || from === 'favorites' || from === 'search' || (from === 'home' && !origin) ? { from } : originParams;
   const equipmentItems = exercise.equipmentIds.map(findEquipment).filter((item) => item !== undefined);
-  const equipment = exercise.equipmentOptions.map(options => options.map(id => findEquipment(id)?.name).join('或')).join(' ＋ ');
   const usesMachine = equipmentItems.some(({ category }) => category === 'machine' || category === 'cable');
   const cautions = exercise.steps.flatMap((step) => step.caution ? [step.caution] : []);
-  const alternatives = exercise.alternativeExerciseIds.map(findExercise);
+  const note = learningNote(exercise);
+  const easier = findExercise(easierStarts[exercise.id]);
+  const alternatives = exercise.alternativeExerciseIds.map(findExercise)
+    .filter(item => item !== undefined)
+    .filter(item => item.id !== easier?.id &&
+      levelOrder[item.difficulty] <= levelOrder[exercise.difficulty] &&
+      item.anatomy.primary.some(id => exercise.anatomy.primary.includes(id)) &&
+      (!station || !item.equipmentIds.includes(station)))
+    .sort(byLearningLevel);
   const gallery = findExerciseIllustrations(exercise, station);
   const angle = selectedAngle ?? 'side';
   const illustrations = gallery?.[angle] ?? gallery?.side;
   const compareViews = gallery?.compareSideStartAndRearMove;
 
-  return (
-    <Screen>
-      <Stack.Screen options={{ title: exercise.name }} />
-      <ThemedText variant="title">{exercise.name}</ThemedText>
-      <ThemedText>{exercise.deepKnowledge[0]?.body}</ThemedText>
-      <SectionCard>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Fact label="训练部位" value={exercise.review?.reviewId.startsWith('EX-') ? exercise.review.classification.split(' · ')[0] : muscle?.name ?? '训练辅助'} />
-          {exercise.anatomy.emphasis.length > 0 && <Fact label="训练侧重"
-            value={exercise.anatomy.emphasis.map(id => findRegion(id)!.name).join('、')} />}
-          <Fact label="主要目标" value={exercise.review?.primaryLabel ?? exercise.anatomy.primary.map(id => findRegion(id)!.name).join('、')} />
-          <Fact label="次要参与" value={exercise.review?.secondaryLabel ?? exercise.anatomy.secondary.map(id => findRegion(id)!.name).join('、')} />
-          <Fact label="动作类型" value={exercise.anatomy.movement} />
-          <Fact label="难度" value={difficultyLabels[exercise.difficulty]} />
-          <Fact label="建议组次" value={formatExerciseDose(exercise)} />
-          <Fact label="器械或用品" value={equipment || '徒手'} />
+  const intro = <View style={ui.hero}>
+    <ExerciseOverview exercise={exercise} preview={illustrations &&
+      <ExerciseFigure studio hideCaption description={exercise.name + illustrations.view} illustration={illustrations.start} />} />
+    {(note || easier) && <View style={ui.group}>
+      {note && <ExerciseCautions items={[note]} />}
+      {easier && <Link style={ui.link} href={{ pathname: '/exercise/[id]', params: { id: easier.id } }} push>
+        想从基础练起？先看{easier.name} →
+      </Link>}
+    </View>}
+    <View style={ui.group}>
+      <ExerciseButton label="开始学习" icon="play" onPress={() => router.push({
+        pathname: '/exercise/[id]/learn',
+        params: {
+          id: exercise.id,
+          ...entryParams,
+          ...(selectedAngle && (compareViews || selectedAngle === 'rear') ? { angle: selectedAngle } : {}),
+        },
+      })} />
+      {plan.items && <ExerciseButton label={entry ? '编辑计划 · ' + planDose(entry) : '加入训练计划'}
+        secondary icon={entry ? undefined : 'add'} onPress={() => setEditing(true)} />}
+      {entry && <Link style={[ui.link, ui.center]} href="/workout">查看我的训练计划 →</Link>}
+    </View>
+    {!!plan.error && <Text style={ui.warning}>{plan.error}</Text>}
+  </View>;
+
+  const demo = gallery && illustrations && <View style={s.panel}>
+    <View style={s.split}>
+      <ExerciseHeading title="动作怎么做" />
+      <Text style={s.sub}>点图放大</Text>
+    </View>
+    <ExerciseAnglePicker gallery={gallery} value={angle} onChange={setAngle} />
+    <View style={ui.pair}>
+      {(['start', 'move'] as const).map(phase => {
+        const start = phase === 'start';
+        const view = compareViews && gallery.rear ? (start ? gallery.side : gallery.rear) : illustrations;
+        return <View key={phase} style={[s.column, ui.group]}>
+          <Text style={[s.sub, s.accent]}>{start ? '01  起始姿势' : '02  动作过程'}</Text>
+          <ExerciseFigure compact description={exercise.name + view.view} illustration={view[phase]}
+            selected={compareViews && view === illustrations} />
+        </View>;
+      })}
+    </View>
+  </View>;
+
+  const safety = <View style={s.panel}>
+    <Text style={s.title}>开始前先看这几点</Text>
+    <ExerciseCautions items={cautions} />
+    <Text style={ui.stop} selectable>{exerciseStopNote}</Text>
+  </View>;
+
+  const setup = <View style={s.panel}>
+    <Text style={s.title}>{exercise.equipmentIds.length ? '器械或用品怎么认' : '练习环境'}</Text>
+    <Text style={ui.body} selectable>{exercise.recognition}</Text>
+    {illustrations && <ExerciseFigure description={exercise.name + illustrations.view} illustration={illustrations.setup} />}
+    {usesMachine && <Text style={s.sub}>示意图以一种常见机型为例，调节件位置以机身标示为准。</Text>}
+    {!!equipmentItems.length && <View style={ui.rule}>
+      {equipmentItems.map(item => <Link style={ui.link} key={item.id}
+        href={{ pathname: '/equipment/[id]', params: { id: item.id } }}>查看{item.name}的调节方法 →</Link>)}
+    </View>}
+  </View>;
+
+  const review = <View style={s.panel}>
+    <ExerciseHeading title="动作自查" />
+    <BulletList dashboard items={exercise.commonMistakes} />
+    <View style={[ui.rule, ui.group]}>
+      <Text style={s.heroTitle}>对照正确做法</Text>
+      <Text style={ui.body}>{exercise.correction}</Text>
+      <Text style={ui.secondary}>{exercise.breathing}</Text>
+    </View>
+  </View>;
+
+  const more = <View style={s.stack}>
+    {alternatives.length > 0 && <View style={s.panel}>
+      <Text style={s.title}>同部位的其他练习</Text>
+      <Text style={ui.secondary}>训练侧重和器械可能不同。选一个你能控制的动作即可。</Text>
+      <View style={ui.rule}>
+        {alternatives.map(item => <Link key={item.id} style={ui.link}
+          href={{ pathname: '/exercise/[id]', params: { id: item.id } }} push>{item.name} →</Link>)}
+      </View>
+    </View>}
+    <View style={s.panel}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: isKnowledgeOpen }}
+        onPress={() => setIsKnowledgeOpen(v => !v)} style={({ pressed }) => [s.split, s.link, pressed && s.pressed]}>
+        <Text style={ui.fact}>深入了解（可选）</Text>
+        <ExerciseIcon name={isKnowledgeOpen ? 'up' : 'down'} />
+      </Pressable>
+      {isKnowledgeOpen && <>
+        <Text style={ui.secondary}>{[
+          exercise.anatomy.movement,
+          exercise.review?.primaryLabel ?? ('主要目标为' + regionNames(exercise.anatomy.primary)),
+          exercise.anatomy.secondary.length ? '次要参与包括' + regionNames(exercise.anatomy.secondary) : '',
+        ].filter(Boolean).join('。') + '。'}</Text>
+        {exercise.deepKnowledge.map(({ title, body }) => <View key={title} style={ui.group}>
+          <Text style={s.heroTitle}>{title}</Text>
+          <Text style={ui.body}>{body}</Text>
+        </View>)}
+        <View style={ui.rule}>
+          <Text style={s.sub}>动作与器械参考资料</Text>
+          {exercise.sources.map(source =>
+            <Link style={ui.link} key={source.url} href={source.url}>{source.name} ↗</Link>)}
         </View>
-      </SectionCard>
-      <NativeButton
-        label="开始学习"
-        onPress={() => router.push({
-          pathname: '/exercise/[id]/learn',
-          params: {
-            id: exercise.id,
-            ...entryParams,
-            ...(selectedAngle && (compareViews || selectedAngle === 'rear') ? { angle: selectedAngle } : {}),
-          },
-        })}
-      />
-
-      {plan.ids && (plan.ids.includes(exercise.id)
-        ? <Link href="/workout">查看我的训练计划 →</Link>
-        : <NativeButton variant="outlined" label="加入训练计划" onPress={() => plan.change(exercise.id, true)} />)}
-      {!!plan.error && <ThemedText>{plan.error}</ThemedText>}
-      {gallery && illustrations && (
-        <SectionCard>
-          <ThemedText variant="headline">动作怎么做</ThemedText>
-          <ExerciseAnglePicker gallery={gallery} value={angle} onChange={setAngle} />
-          {compareViews && gallery.rear ? (
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <ComparisonCard description={exercise.name + gallery.side.view} illustration={gallery.side.start} active={angle === 'side'} />
-              <ComparisonCard description={exercise.name + gallery.rear.view} illustration={gallery.rear.move} active={angle === 'rear'} />
-            </View>
-          ) : (
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <View style={{ flex: 1 }}>
-                <ExerciseFigure description={exercise.name + illustrations.view} illustration={illustrations.start} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <ExerciseFigure description={exercise.name + illustrations.view} illustration={illustrations.move} />
-              </View>
-            </View>
-          )}
-        </SectionCard>
-      )}
-
-      <SectionCard>
-        <ThemedText variant="headline">开始前先看这几点</ThemedText>
-        <ExerciseCautions items={cautions} />
-        <ThemedText variant="subhead" selectable>{exerciseStopNote}</ThemedText>
-      </SectionCard>
-
-      <SectionCard>
-        <ThemedText variant="headline">器械或用品怎么认</ThemedText>
-        <ThemedText selectable>{exercise.recognition}</ThemedText>
-        {equipmentItems.map(item => <Link key={item.id} href={{ pathname: '/equipment/[id]', params: { id: item.id } }}>
-          <ThemedText variant="subhead" style={{ color: colors.accent }}>查看{item.name}的调节方法 →</ThemedText>
-        </Link>)}
-        {illustrations && (
-          <>
-            <ExerciseFigure description={exercise.name + illustrations.view} illustration={illustrations.setup} />
-            {usesMachine && (
-              <ThemedText variant="caption">示意图以一种常见机型为例，调节件位置以机身标示为准。</ThemedText>
-            )}
-          </>
-        )}
-      </SectionCard>
-
-      <SectionCard>
-        <ThemedText variant="headline">常见错误</ThemedText>
-        <BulletList items={exercise.commonMistakes} />
-        <ThemedText variant="headline">对照正确做法</ThemedText>
-        <ThemedText>{exercise.correction}</ThemedText>
-        <ThemedText variant="subhead">{exercise.breathing}</ThemedText>
-      </SectionCard>
-
-      {alternatives.length > 0 && <SectionCard>
-        <ThemedText variant="headline">器械被占了？</ThemedText>
-        <ThemedText variant="subhead">可以问对方能不能交替用。想直接换一个，也可以选下面的动作。</ThemedText>
-        {alternatives.map((alternative) => alternative && (
-          <Link
-            key={alternative.id}
-            href={{ pathname: '/exercise/[id]', params: { id: alternative.id, ...entryParams } }}
-            push
-          >
-            <ThemedText style={{ color: colors.accent, paddingVertical: spacing.sm }}>
-              {alternative.name} →
-            </ThemedText>
-          </Link>
-        ))}
-      </SectionCard>}
-
-      <SectionCard>
-        <Host matchContents={{ vertical: true }} seedColor={colors.accent} style={{ width: '100%' }}>
-          <Collapsible
-            isOpen={isKnowledgeOpen}
-            label="深入了解（可选）"
-            labelStyle={{ ...typography.headline, color: colors.label as string }}
-            onOpenChange={setIsKnowledgeOpen}
-          >
-            <NativeText textStyle={{ ...typography.subhead, color: colors.secondaryLabel as string }}>
-              {[
-                exercise.anatomy.movement,
-                exercise.review?.primaryLabel ?? ('主要目标为' + exercise.anatomy.primary.map(id => findRegion(id)?.name).join('、')),
-                exercise.anatomy.secondary.length ? '次要参与包括' + exercise.anatomy.secondary.map(id => findRegion(id)?.name).join('、') : '',
-              ].filter(Boolean).join('。') + '。'}
-            </NativeText>
-            {exercise.deepKnowledge.map(({ title, body }) => (
-              <NativeText key={title} textStyle={{ ...typography.subhead, color: colors.secondaryLabel as string }}>
-                {body}
-              </NativeText>
-            ))}
-          </Collapsible>
-        </Host>
-        {isKnowledgeOpen && (
-          <View style={{ gap: spacing.sm }}>
-            <ThemedText variant="caption">动作与器械参考资料</ThemedText>
-            {exercise.sources.map((source) => (
-              <Link key={source.url} href={source.url}>
-                <ThemedText variant="subhead" style={{ color: colors.accent }}>{source.name} ↗</ThemedText>
-              </Link>
-            ))}
-          </View>
-        )}
-      </SectionCard>
-    </Screen>
-  );
-}
-
-function ComparisonCard({ illustration, active, description }: { description: string; illustration: ExerciseIllustration; active: boolean }) {
-  return (
-    <View style={{
-      flex: 1,
-      minWidth: 0,
-      padding: spacing.xs,
-      paddingBottom: spacing.sm,
-      backgroundColor: colors.mutedSurface,
-      borderRadius: radius.lg,
-      borderCurve: 'continuous',
-      borderWidth: 1,
-      borderColor: active ? colors.accent : colors.separator,
-    }}>
-      <ExerciseFigure description={description} illustration={illustration} compact />
+      </>}
     </View>
-  );
-}
+  </View>;
 
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={{
-      backgroundColor: colors.mutedSurface, borderCurve: 'continuous', borderRadius: radius.md,
-      flexGrow: 1, flexBasis: 120, gap: spacing.xs, padding: spacing.md,
-    }}>
-      <ThemedText variant="caption">{label}</ThemedText>
-      <ThemedText variant="headline">{value}</ThemedText>
-    </View>
-  );
+  return <ExercisePage title={exercise.name} fallback={origin ? { pathname: '/explore', params: { region: origin.id } } : '/explore'}
+    right={favorites.ids && <Pressable accessibilityRole="button" accessibilityLabel={saved ? '取消收藏' : '收藏动作'} accessibilityState={{ selected: saved }}
+      onPress={() => favorites.change(exerciseId, !saved)}
+      style={({ pressed }) => [s.more, pressed && s.pressed]}>
+      <Glass /><ExerciseIcon name="bookmark" color={saved ? undefined : 'white'} filled={saved} />
+    </Pressable>}>
+    {wide => <>
+      <ExerciseHeading large title={exercise.name} />
+      {!!favorites.error && <Text style={ui.warning}>{favorites.error}</Text>}
+      {wide ? <View style={[s.pair, ui.columns]}>
+        <View style={[s.column, s.stack]}>{intro}{safety}{review}{more}</View>
+        <View style={[s.column, s.stack]}>{demo}{setup}</View>
+      </View> : <>{intro}{demo}{safety}{setup}{review}{more}</>}
+      {editing && <PlanEditor exercise={exercise} entry={entry} save={plan.save} close={() => setEditing(false)}
+        onSaved={() => {
+          if (origin) router.dismissTo({ pathname: '/explore', params: { region: origin.id } });
+          else if (from === 'workout') router.dismissTo('/workout');
+        }} />}
+    </>}
+  </ExercisePage>;
 }

@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { Platform, View, type PointerEvent } from 'react-native';
-import Svg, { Ellipse, G, Path } from 'react-native-svg';
+import Svg, { Defs, Ellipse, G, Path, RadialGradient, Stop } from 'react-native-svg';
 
+import { palette as p } from '@/theme/dashboard';
 import { type AnatomyRegion, type RegionId, regions } from '@/data/anatomy/regions';
 import { bodyHalf, deepFibres, head, localViewBoxes, musclePaths } from './anatomy-paths';
 
@@ -80,11 +81,28 @@ export function BodyMap({ selected, onSelect, zoomed, height, mapId }: {
   return (
     <View style={{ alignItems: 'center', width: '100%', height, overflow: 'hidden' }}>
       <Svg {...webPointer} width="100%" height="100%" viewBox={zoomed ? localViewBoxes[selected.group] : '15 2 270 522'}>
-        <Ellipse cx="150" cy="515" rx="60" ry="4" fill="#e6e9dc" />
+        <Defs>
+          <RadialGradient id={mapId + '-light'} cx="50%" cy="40%" rx="50%" ry="52%">
+            <Stop offset="0" stopColor="#24514F" stopOpacity={0.65} />
+            <Stop offset="1" stopColor="#0A131A" stopOpacity={0} />
+          </RadialGradient>
+          <RadialGradient id={mapId + '-muscle'} cx="40%" cy="35%" rx="65%" ry="75%">
+            <Stop offset="0" stopColor="#9DAEB9" />
+            <Stop offset=".6" stopColor="#607382" />
+            <Stop offset="1" stopColor="#273744" />
+          </RadialGradient>
+          <RadialGradient id={mapId + '-active'} cx="40%" cy="40%" rx="60%" ry="72%">
+            <Stop offset="0" stopColor="#C8FFF0" />
+            <Stop offset=".64" stopColor={p.mint} />
+            <Stop offset="1" stopColor="#3FAE9B" />
+          </RadialGradient>
+        </Defs>
+        <Ellipse pointerEvents="none" cx="150" cy="237" rx="240" ry="314" fill={'url(#' + mapId + '-light)'} />
+        <Ellipse cx="150" cy="515" rx="60" ry="4" fill={p.ink} />
         {[false, true].map(mirror => (
           <G key={String(mirror)} transform={mirror ? 'translate(300 0) scale(-1 1)' : undefined}>
-            <Path d={bodyHalf} fill="#e8e7d9" stroke="#a8b0a3" strokeWidth=".85" />
-            {(front ? frontLandmarks : backLandmarks).map(d => <Path key={d} d={d} fill="#d3d4c4" stroke="#f6f5ea" strokeWidth="1" />)}
+            <Path d={bodyHalf} fill="#31414D" stroke="#8D9EA9" strokeWidth=".85" />
+            {(front ? frontLandmarks : backLandmarks).map(d => <Path key={d} d={d} fill={p.history} stroke={p.hero} strokeWidth="1" />)}
             {visibleRegions.map(r => {
               const enabled = r.layer === selected.layer;
               const id = r.id;
@@ -96,21 +114,19 @@ export function BodyMap({ selected, onSelect, zoomed, height, mapId }: {
               return <Path key={id} id={mapId+'-'+id+(mirror ? '-r' : '-l')} d={musclePaths[id]}
                 {...web} pointerEvents={enabled ? 'auto' : 'none'} onPress={enabled && Platform.OS !== 'web' ? () => onSelect(id) : undefined}
                 onPressIn={enabled && Platform.OS !== 'web' ? () => setActive(id) : undefined} onPressOut={enabled && Platform.OS !== 'web' ? () => setActive(undefined) : undefined}
-                fill={selectedHere ? '#386b50' : enabled && active === id ? '#88b29a' : '#afbfac'}
-                opacity={enabled ? 1 : .18} stroke={selectedHere ? '#245e46' : '#f9f8ee'} strokeWidth={selectedHere ? 1.4 : 1.05} strokeLinejoin="round" />;
+                fill={enabled && active === id ? p.light : 'url(#' + mapId + (selectedHere ? '-active)' : '-muscle)')}
+                opacity={enabled ? 1 : .18} stroke={selectedHere ? p.light : '#17252C'} strokeWidth={selectedHere ? 1.4 : 1.05} strokeLinejoin="round" />;
             })}
-            {!surface && <G pointerEvents="none" fill="none" stroke="#617c67" strokeWidth=".72" opacity={.5}>
+            {!surface && <G pointerEvents="none" fill="none" stroke={p.light} strokeWidth=".72" opacity={.5}>
               {enabledRegions.map(r => <Path key={r.id} d={deepFibres[r.id]} />)}
             </G>}
-            <G pointerEvents="none" fill="none" stroke="#697c66" opacity={surface ? .33 : .1} strokeWidth=".82" strokeLinecap="round">
+            <G pointerEvents="none" fill="none" stroke="#101920" opacity={surface ? .26 : .1} strokeWidth=".82" strokeLinecap="round">
               <Path d={front ? frontDetail : backDetail} />
               <Path d="M45 228 L40 239 M47 230 L42 244 M113 474 Q116 480 112 488 M102 503 L98 510 M107 504 L104 512 M112 502 L111 509" />
             </G>
           </G>
         ))}
-        <Path d={head} fill="#e8e7d9" stroke="#a8b0a3" strokeWidth="1" />
-        <Path d={front ? 'M128 37 Q123 13 143 10 Q165 4 173 25 L172 38 L168 32 L165 23 Q154 30 137 25 Q133 27 132 38 Z' : 'M128 39 Q123 11 144 10 Q168 4 173 28 L171 48 L163 59 Q154 54 146 56 L137 60 L130 49 Z'} fill="#889386" />
-        {front && <Path d="M133 39 Q138 37 143 40 M157 40 Q162 37 167 39 M150 40 L147 49 L151 50 M143 56 Q150 58 157 55" fill="none" stroke="#acb1a2" strokeWidth="1" />}
+        <Path d={head} fill={'url(#' + mapId + '-muscle)'} stroke="#889CA7" strokeWidth=".85" />
       </Svg>
     </View>
   );

@@ -147,7 +147,7 @@ export const back = defineGroup({
       { illustration: 'setup', instruction: '慢慢降回，握稳把手，按机身指引返回固定台阶。', caution: '离开膝垫时它可能上升。一次移动一侧，等身体站稳再松手。' },
     ],
     commonMistakes: ['以为增加配重会更难。', '下机时两膝同时跳离平台。'],
-    weightGuide: ['从较多辅助开始。做不到 8 次或需要摆动时增加辅助。能稳做 10 次且很轻松时，下一组试减最小一档辅助。'],
+    weightGuide: ['先请工作人员确认辅助方向和上下踏板的方法。需要摆动才能上去时先停下，离开活动踏板后再按机身说明调整辅助。'],
     why: '膝垫向上托住一部分体重，你可以用更小的自身力量练习向上拉。',
     sources: [source('香港大学运动中心辅助引体器械指引', 'https://www.cse.hku.hk/document/exercises-SHSC-UpperBack.pdf')],
   },

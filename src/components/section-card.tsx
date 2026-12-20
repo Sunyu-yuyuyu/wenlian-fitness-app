@@ -13,11 +13,12 @@ export function SectionCard({
         {
           backgroundColor: colors.card,
           borderColor: colors.separator,
+          borderTopColor: '#414D57',
           borderCurve: 'continuous',
           borderRadius: radius.lg,
           borderWidth: 1,
           gap: spacing.md,
-          padding: spacing.lg,
+          padding: spacing.md,
         },
         style,
       ]}

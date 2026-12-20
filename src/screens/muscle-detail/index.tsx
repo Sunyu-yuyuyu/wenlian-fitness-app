@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Screen } from '@/components/screen';
 import { NativeButton } from '@/components/native-button';
 import { ThemedText } from '@/components/themed-text';
+import { byLearningLevel } from '@/data/learning-guidance';
 import { exercises } from '@/data';
 import { colors, spacing } from '@/theme';
 import { findMuscle } from '@/utils/content';
@@ -29,22 +30,22 @@ export function MuscleDetailScreen({ muscleId }: { muscleId: string }) {
     .map((id) => exercises.find((exercise) => exercise.id === id))
     .filter((exercise) => exercise !== undefined);
 
-  const additional = exercises.filter(e => muscle.allExerciseIds.includes(e.id) && !muscle.recommendedExerciseIds.includes(e.id));
+  const additional = exercises.filter(e => muscle.allExerciseIds.includes(e.id) && !muscle.recommendedExerciseIds.includes(e.id)).sort(byLearningLevel);
   return (
     <Screen>
       <Stack.Screen options={{ title: muscle.name }} />
 
       <View style={{ gap: spacing.sm }}>
-        <ThemedText variant="title">{muscle.name}</ThemedText>
+        <ThemedText variant="largeTitle">{muscle.name}</ThemedText>
         <ThemedText variant="body" style={{ color: colors.secondaryLabel }}>
           {muscle.briefDescription}
         </ThemedText>
       </View>
 
-      <View style={{ gap: spacing.sm }}>
+      {recommendedExercises.length > 0 && <View style={{ gap: spacing.sm }}>
         <ThemedText variant="headline">适合新手的动作</ThemedText>
         <ThemedText variant="subhead">挑一个手边有条件做的就好。</ThemedText>
-      </View>
+      </View>}
 
       <View style={{ gap: spacing.md }}>
         {recommendedExercises.map((exercise) => (

@@ -1,50 +1,36 @@
-import { SymbolView } from 'expo-symbols';
+import { useIsFocused } from 'expo-router';
+import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
 
+import { Glass } from '@/components/glass';
 import { ThemedText } from '@/components/themed-text';
 import { colors, radius, spacing } from '@/theme';
 
-export function FeatureEntryCard({
-  title,
-  description,
-  icon,
-  disabled = false,
-  onPress,
-}: {
+export function FeatureEntryCard({ title, description, source, onPress }: {
   title: string;
   description: string;
-  icon: Parameters<typeof SymbolView>[0]['name'];
-  disabled?: boolean;
-  onPress?: () => void;
+  source: number;
+  onPress: () => void;
 }) {
+  const focused = useIsFocused();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
+    <Pressable accessibilityRole="button" accessibilityLabel={title + '，' + description}
       onPress={onPress}
       style={({ pressed }) => ({
-        backgroundColor: colors.card,
-        borderColor: colors.separator,
-        borderCurve: 'continuous',
-        borderRadius: radius.lg,
-        borderWidth: 1,
-        opacity: disabled ? 0.58 : pressed ? 0.72 : 1,
-        padding: spacing.lg,
-      })}
-    >
-      <View style={{ flexDirection: 'row', gap: spacing.md }}>
-        <SymbolView name={icon} size={28} tintColor={colors.accent as string} />
-        <View style={{ flex: 1, gap: spacing.xs }}>
-          <ThemedText variant="headline">{title}</ThemedText>
-          <ThemedText variant="subhead">{description}</ThemedText>
-          {disabled ? (
-            <ThemedText variant="caption" style={{ paddingTop: spacing.xs }}>
-              后续阶段开放
-            </ThemedText>
-          ) : null}
-        </View>
+        flex: 1, borderWidth: 1, borderColor: pressed ? colors.accent : colors.glassEdge,
+        backgroundColor: '#050706', borderRadius: radius.lg, overflow: 'hidden',
+        opacity: pressed ? 0.8 : 1,
+      })}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12 }}>
+        <ThemedText variant="headline" style={{ flex: 1, fontSize: 19, lineHeight: 26, fontWeight: '800' }}>
+          {title}
+        </ThemedText>
+        <ThemedText style={{ color: colors.accent }}>↗</ThemedText>
       </View>
+      <View style={{ width: '100%', aspectRatio: 1.24 }}>
+        {focused && <Image source={source} contentFit="contain" style={{ flex: 1 }} />}
+      </View>
+      <Glass />
     </Pressable>
   );
 }

@@ -1,6 +1,6 @@
 export const radius = {
-  sm: 8,
-  md: 12,
-  lg: 16,
+  sm: 11,
+  md: 16,
+  lg: 23,
   full: 9999,
 } as const;

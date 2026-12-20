@@ -2,6 +2,7 @@ import type { Exercise, ExerciseSource, Muscle } from '@/types/content';
 
 import { commercialLessons } from './commercial-gym';
 import { formCorrections } from './form-cues';
+import { learningLevel } from '../learning-guidance';
 import { equipmentOptions } from '../equipment-options';
 import { exerciseTargets } from '../anatomy/exercise-targets';
 import { getExerciseDemoMedia } from '../exercise-illustrations';
@@ -29,7 +30,7 @@ export function defineGroup(
   lessons: Lesson[],
 ) {
   lessons = [...lessons, ...commercialLessons.filter(item => item.group === muscle.id)];
-  const ids = lessons.map(({ id }) => id);
+  const ids = new Set(lessons.map(({ id }) => id));
   const defaultIds = lessons.filter(lesson => lesson.alternativeExerciseIds === undefined).map(lesson => lesson.id);
   const exercises: Exercise[] = lessons.map(({
     why, range = [8, 12], recommendedSets = 2, difficulty = 'beginner-friendly',
@@ -58,8 +59,11 @@ export function defineGroup(
     };
   });
   exercises.push(...reviewedGroup(muscle.id));
+  for (const exercise of exercises) exercise.difficulty = learningLevel(exercise);
+  const recommendedExerciseIds = exercises.filter(e => ids.has(e.id) && e.difficulty === 'beginner-friendly')
+    .slice(0, 4).map(e => e.id);
   return {
-    muscle: { ...muscle, recommendedExerciseIds: ids.slice(0, 4), allExerciseIds: exercises.map(item => item.id) },
+    muscle: { ...muscle, recommendedExerciseIds, allExerciseIds: exercises.map(item => item.id) },
     exercises,
   };
 }
@@ -69,6 +73,6 @@ export function source(name: string, url: ExerciseSource['url']): ExerciseSource
 }
 
 export const lightLoad = [
-  '用轻重量试做 10 次，先看每次能否做得一样稳。',
-  '10 次都很轻松，可以在下一组加最小一档。动作变形或做不到 8 次，先减轻。以稳定做 8–12 次、最后几次略吃力为目标。',
+  '先用能轻松控制的重量试做几次，观察起步和回程是否一样平稳。',
+  '一旦需要借力或无法控制回程，就停下来减轻重量。熟悉动作后再逐渐增加，第一次不用做满参考组次。',
 ];

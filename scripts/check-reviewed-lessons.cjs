@@ -19,6 +19,15 @@ async function checkLesson(page, base, exercise) {
   if (station) url.searchParams.set('station', station.id);
   const button = name => page.getByRole('button', { name, exact: true });
   await page.goto(url.href, { waitUntil: 'load' });
+  await page.getByRole('heading', { name: exercise.name, exact: true }).waitFor();
+  await button('查看目标肌肉与动作类型').click();
+  await page.getByText('动作类型', { exact: true }).waitFor();
+  await button('深入了解（可选）').click();
+  await page.getByText('动作与器械参考资料', { exact: true }).waitFor();
+  const overflow = await page.evaluate(() => [...document.querySelectorAll('div')]
+    .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1 && !el.closest('[aria-hidden=true]'))
+    .map(el => el.innerText?.slice(0, 45)));
+  assert.deepEqual(overflow, [], exercise.name + ' 详情横向溢出 ' + overflow.join('、'));
   await button('开始学习').click();
   for (const [index, step] of exercise.steps.entries()) {
     await page.getByText(`第 ${index + 1} / ${exercise.steps.length} 步`, { exact: true }).waitFor();

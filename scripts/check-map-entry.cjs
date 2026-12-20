@@ -8,6 +8,10 @@ async function checkEntry(browser, baseUrl, entry) {
     await page.goto(new URL(entry, baseUrl).href, { waitUntil: 'networkidle' });
     const button = name => page.getByRole('button', { name, exact: true });
     const heading = name => page.getByRole('heading', { name, exact: true });
+    if (entry === '/') {
+      await button('快捷入口').tap();
+      await button('按部位练').tap();
+    }
     await button('放大选区').tap();
 
     // Tap an interior point on the pre-rendered pectoral path before changing view.
@@ -30,9 +34,16 @@ async function checkEntry(browser, baseUrl, entry) {
     while (await button('下一步').isVisible()) await button('下一步').tap();
     await button('完成学习').tap();
     await button('回到胸大肌胸肋部动作列表').tap();
-    await page.waitForURL(url => url.pathname === entry && url.searchParams.get('region') === 'pec-sternocostal');
+    await page.waitForURL(url => url.pathname === '/explore' && url.searchParams.get('region') === 'pec-sternocostal');
     await page.reload({ waitUntil: 'networkidle' });
     await heading('胸大肌胸肋部').waitFor();
+    if (entry === '/') {
+      await page.goto(new URL('/?region=pec-sternocostal', baseUrl).href);
+      await page.waitForURL(url => url.pathname === '/explore' && url.searchParams.get('region') === 'pec-sternocostal');
+      await heading('胸大肌胸肋部').waitFor();
+      await page.getByText('首页', { exact: true }).last().tap();
+      await heading('训练总览').waitFor();
+    }
     console.log('通过静态入口点选、教学、返回和刷新', entry);
   } finally {
     await page.close();

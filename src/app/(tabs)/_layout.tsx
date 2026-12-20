@@ -1,6 +1,8 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
-import type { ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FrostedLayer } from '@/components/glass';
+import { type ColorValue } from 'react-native';
 
 import { colors } from '@/theme';
 
@@ -15,10 +17,23 @@ function TabIcon({
 }
 
 export default function TabLayout() {
+  const { bottom } = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
         headerShadowVisible: false,
+        tabBarInactiveTintColor: colors.secondaryLabel,
+        tabBarLabelStyle: { fontWeight: '700', fontSize: 12 },
+        tabBarBackground: () => <FrostedLayer />,
+        tabBarLabelPosition: 'below-icon',
+        tabBarActiveBackgroundColor: 'rgba(130,244,216,0.16)',
+        tabBarItemStyle: { borderRadius: 32, overflow: 'hidden', marginHorizontal: 2 },
+        tabBarStyle: {
+          position: 'absolute', bottom: Math.max(12, bottom), marginHorizontal: 16, height: 70,
+          paddingHorizontal: 5, paddingVertical: 5, paddingBottom: 5, borderRadius: 35, overflow: 'hidden',
+          backgroundColor: 'transparent', borderWidth: 1, borderTopWidth: 1,
+          borderColor: colors.glassEdge, borderTopColor: '#7A8B94',
+        },
         tabBarActiveTintColor: colors.accent,
       }}
     >
@@ -26,6 +41,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: '首页',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
             <TabIcon color={color} name={{ ios: 'house.fill', android: 'home', web: 'home' }} />
           ),
@@ -34,18 +50,20 @@ export default function TabLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: '发现',
+          title: '探索',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
-            <TabIcon color={color} name={{ ios: 'square.grid.2x2.fill', android: 'explore', web: 'explore' }} />
+            <TabIcon color={color} name={{ ios: 'square.grid.2x2.fill', android: 'explore', web: 'grid_view' }} />
           ),
         }}
       />
       <Tabs.Screen
-        name="workout"
+        name="community"
         options={{
-          title: '训练',
+          title: '社区',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
-            <TabIcon color={color} name={{ ios: 'dumbbell.fill', android: 'fitness_center', web: 'fitness_center' }} />
+            <TabIcon color={color} name={{ ios: 'person.2.fill', android: 'groups', web: 'groups' }} />
           ),
         }}
       />
@@ -53,6 +71,7 @@ export default function TabLayout() {
         name="me"
         options={{
           title: '我的',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
             <TabIcon color={color} name={{ ios: 'person.fill', android: 'person', web: 'person' }} />
           ),

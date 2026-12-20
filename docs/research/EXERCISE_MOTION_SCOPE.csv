@@ -1,0 +1,161 @@
+﻿exerciseId,动作名,估算组,下限人时,上限人时,Kimorel候选ID,上游逐件许可,上游声明SHA256,选材与复核,教学审核
+seated-machine-chest-press,坐姿器械推胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+incline-machine-chest-press,上斜器械推胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+pec-deck-fly,蝴蝶机夹胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+dumbbell-bench-press,哑铃卧推,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+incline-dumbbell-press,上斜哑铃卧推,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+cable-fly,站姿绳索夹胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+db-fly,平凳哑铃飞鸟,A,4,8,dumbbell-chest-fly,CC0-1.0,64d52e3687eaa5fc941b433ba55fd55c085201cca7ddfba9b55843237d312e8f,核平凳支撑与起止幅度,未审片
+ex-070,杠铃平板卧推,P,10,18,barbell-bench-press,CC0-1.0,c4de31c40941b9c756ba49bbd6abcdf63170b3825dac44415d1266b1ffb6dd5f,核平凳支撑并补双钩与保护空间,未审片
+ex-071,标准俯卧撑,A,4,8,push-up,CC0-1.0,1d4b39035b6866d7818a4f97e4bddf6880b55ed71ef028b8f115f3d45bb1ad2f,核变式与接触后再定能否迁移,未审片
+ex-072,哑铃地板卧推,A,4,8,dumbbell-floor-press,CC0-1.0,8627e865ccc6df38ee5fc168511c2085a92d4d145d83c433ea770ab5a01eb742,核变式与接触后再定能否迁移,未审片
+ex-073,杠铃下斜卧推,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-074,站姿双绳索推胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-116,药球胸前向墙传球,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-120,下斜器械推胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-072-lesson-1,上斜杠铃卧推,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-051-lesson-1,单臂推胸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+lat-pulldown,高位下拉,P,16,28,,,,复核 Forge 渲染图后按实机重建绳路与配重,未审片
+neutral-lat-pulldown,窄距对握高位下拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-cable-row,坐姿绳索划船,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+chest-supported-machine-row,坐姿器械划船,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+assisted-pull-up,辅助引体,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+dumbbell-shrug,哑铃耸肩,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-back-extension,坐姿器械背伸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+pullup,正握引体向上,A,4,8,pull-up,CC0-1.0,5ad309d6c374b2652223e8692d9b30059fb7d8f171c093bb707a6193e76b0bc7,核正握与握距,未审片
+straight-pulldown,绳索直臂下压,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+db-row,支撑单臂哑铃划船,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+kneeling-pulldown,高位滑轮跪姿下拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-075,俯身杠铃划船,B,9,18,barbell-bent-over-row,CC0-1.0,cd384965daf7f7fbb6af8168cf9ffeb9b96983dd3f74bc31222a7cbf490b5b1f,核变式与接触后再定能否迁移,未审片
+ex-076,固定横杆反向划船,A,4,8,inverted-row,CC0-1.0,c70c3fe9d6cf09a39d3d582810614503a2e5f155d6cd1a1bc46feae85f42e9b6,核变式与接触后再定能否迁移,未审片
+ex-077,俯身 T 杠划船,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-078,悬垂肩胛引体,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-079,罗马椅髋伸展,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-118,俯卧 Y 字抬臂,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-121,独立臂高位划船,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-125,悬挂带低位划船,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-056-lesson-1,器械上拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-090-lesson-1,双杖式下拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-078-lesson-2,地雷管划船,B,9,18,landmine-row,CC0-1.0,d95959291c912eead400dee2f795cd49088adad06fafc1070ab18510848afb9d,核把手与支点,未审片
+eq-080-lesson-1,弹力带辅助引体,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+machine-shoulder-press,器械肩推,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-dumbbell-shoulder-press,坐姿哑铃肩推,A,4,8,dumbbell-shoulder-press,CC0-1.0,ff961bce175308c17eea4e30e152623db5abeaefd1378926073eaffc094471f1,站姿仅借上肢相位，重做坐姿,未审片
+machine-lateral-raise,器械侧平举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+cable-lateral-raise,绳索侧平举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+machine-reverse-fly,器械反向飞鸟,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+face-pull,绳索面拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+db-lateral,站姿哑铃侧平举,P,5,9,dumbbell-lateral-raise,CC0-1.0,c0d862eb2b9942b4d55ff283d8fd94410d726ef8886761d7188c7a13edf62b5b,核肩带与侧前方轨迹，补握持,未审片
+ex-080,单臂地雷管推举,B,9,18,landmine-press,CC0-1.0,d15195299afcfa281b307987bedb3ecf2165a17c52c9a9ebec4b18e93d74fa4d,核单臂侧别与支点,未审片
+ex-081,侧卧哑铃肩外旋,A,4,8,side-lying-dumbbell-external-rotation,CC0-1.0,423e08bdb9db40a112e4e1ebe3af4d9a214cb9b879294a93bd012d67026948a9,核变式与接触后再定能否迁移,未审片
+ex-082,弹力带肩内旋,C,16,32,band-internal-rotation,CC0-1.0,9ce7eb78a79bac8d75a9b1bae5aaa0dec2c94db2f34e9dbdb2095179b9cf5c75,核变式与接触后再定能否迁移,未审片
+ex-083,交叉绳索反向飞鸟,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-084,哑铃前平举,A,4,8,dumbbell-front-raise,CC0-1.0,5f7e45f5e0b635fadbfeec8907b51eb73a86c343326f3e5cb0c0e02fccde06d5,核变式与接触后再定能否迁移,未审片
+ex-113,杠铃借力推举,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-124,战绳交替波浪,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-057-lesson-1,站姿器械平举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-080-lesson-2,弹力带肩外旋,C,16,32,band-external-rotation,CC0-1.0,b1370a3c3d375a8efce9ad2905856b61b804e1487fae9fd70dfec561291a56e9,核单侧与双侧差异,未审片
+eq-081-lesson-1,双臂落绳,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-057-lesson-2,站姿器械后束飞鸟,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+dumbbell-curl,哑铃弯举,P,6,10,dumbbell-biceps-curl,CC0-1.0,43689fa4b9db49c039ff129d446abe830657c6ff0a520debdce7696116e3a3fe,站姿仅借屈肘相位，重做双侧坐姿,未审片
+cable-curl,绳索弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+preacher-curl,牧师凳弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+barbell-curl,站姿直杠弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ez-curl,站姿 EZ 杠弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-085,坐姿集中弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-086,上斜凳哑铃弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-058-lesson-1,器械支撑弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+rope-pushdown,绳索下压,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+cable-overhead-extension,绳索过顶臂屈伸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-dip,器械双杠臂屈伸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+parallel-dip,自重双杠臂屈伸,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+assist-dip,辅助双杠臂屈伸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-087,仰卧杠铃臂屈伸,B,9,18,lying-triceps-extension,CC0-1.0,23df0dff3133bf63f8401b5ad3902e974b57b3b12a8b2333cc93eac3208deca4,哑铃版本仅供相位，重做双手共杠,未审片
+eq-059-lesson-1,坐姿器械伸肘,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+machine-crunch,器械卷腹,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+dead-bug,死虫式,A,4,8,dead-bug,CC0-1.0,1d2834871515e4f481a397f75c613c4b84f434eac1855008d51eabf5687b5fb1,核变式与接触后再定能否迁移,未审片
+forearm-plank,平板支撑,A,4,8,forearm-plank,CC0-1.0,53a62fcf59f0bbb8a416f329d22c3b00e26c55be5374e77e73b7bad055c67e84,保持段不强制往返,未审片
+pallof-press,绳索抗旋转推,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+knee-side-plank,屈膝侧桥,A,4,8,side-plank,CC0-1.0,4dfc03975511ba96a188dd152c3d9b50a7608ec4d57d18c9d891fdd48dd80dd9,直腿支撑改为屈膝后重审,未审片
+ex-091,跪姿绳索卷腹,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-092,悬垂屈膝举腿,A,4,8,hanging-knee-raise,CC0-1.0,6d7e4d1e581bd236876ef4c4acdabce56681a1466794ee84ce451e4f6491834b,核悬垂方式与摆动,未审片
+ex-093,跪姿健腹轮前滚,B,9,18,ab-wheel-rollout,CC0-1.0,795d6f865f90ccd1186537c26d751689ca1cb1603b7a1a16b2af2b91470565ca,核变式与接触后再定能否迁移,未审片
+ex-094,站姿水平绳索转体,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-095,高位平板交替拍肩,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-117,砸地球过顶下砸,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-119,四点支撑对侧伸展,A,4,8,bird-dog,CC0-1.0,1be835a6ac79a6992fcc188276f236d7b7f192e6c8203bf7eb1c1c1eccf3d1bf,核变式与接触后再定能否迁移,未审片
+eq-079-lesson-2,悬挂屈膝,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-086-lesson-1,球上卷腹,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+glute-bridge,臀桥,A,4,8,glute-bridge,CC0-1.0,cfe5b79282955a8bd49aa9233890986435cc5ca04745ab1dd3bddc56c581d208,核变式与接触后再定能否迁移,未审片
+machine-hip-thrust,器械臀推,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+hip-abduction,髋外展机,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+cable-glute-kickback,绳索后踢腿,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+machine-kickback,站姿器械后蹬腿,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+trap-deadlift,六角杠硬拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-096,侧卧蚌式开合,A,4,8,side-lying-clamshell,CC0-1.0,72d3e6fc0c214a101825e8f4c6acd15f8aca9ac3945fbcd14cd04bdc4231b0df,核变式与接触后再定能否迁移,未审片
+ex-097,弹力带横向行走,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-098,杠铃臀推,B,9,18,hip-thrust,CC0-1.0,09519a52c49fc2b7c3278cf3165a6becdeb343da74e9cb7b77c15d5f0b8e8edb,核杠垫接触和凳高,未审片
+ex-099,绳索胯下拉,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-100,单腿杠铃罗马尼亚硬拉,B,9,18,single-leg-romanian-deadlift,CC0-1.0,5fe943c02749f4e48eac15e2e266dd9a31f01b7d084accddcbc35087b8a5b12a,无负重版本仅供相位，需重做持杠,未审片
+ex-110,传统杠铃硬拉,B,9,18,barbell-conventional-deadlift,CC0-1.0,6f76f07cce028d93f05e7db033ef9e66f91c5f544d92f79e76ad44df3b43f829,核变式与接触后再定能否迁移,未审片
+ex-112,双手壶铃摆动,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-068-lesson-2,反向伸髋,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-098-lesson-1,抱袋起立,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-098-lesson-2,胸前抱袋行走,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-052-lesson-1,绳索髋外展,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-080-lesson-3,弹力带髋外展,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-leg-press,腿举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+leg-extension,腿屈伸,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+hack-squat,哈克深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+goblet-squat,高脚杯深蹲,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+upright-cycling,坐姿健身车骑行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+smith-squat,史密斯深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+rack-squat,架内杠铃深蹲,P,10,18,barbell-back-squat,CC0-1.0,accbdd668613c4263d8f75ac6e5dee78682e038267842483f2abf1932817fbb6,补架体保护杆与杠端净空,未审片
+treadmill-walk,跑步机步行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+elliptical-stride,椭圆机交替踏步,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+spin-cycling,飞轮单车坐姿骑行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+erg-row,划船测功仪基础划桨,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+stair-climb,楼梯机连续登阶,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+fan-cycling,风阻单车推拉骑行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-101,杠铃前蹲,B,9,18,barbell-front-squat,CC0-1.0,b1b0d959ed7414ef0f965a0408e8aeb2705bca66e79b6c787dcda8bb3bc51882,核变式与接触后再定能否迁移,未审片
+ex-102,后脚抬高分腿蹲,B,9,18,bulgarian-split-squat,CC0-1.0,e8ac5643e4854e2e1187e08a24fb7cff5ae3300ae65ab2db5bc3f3cad8c9e588,核变式与接触后再定能否迁移,未审片
+ex-103,自重反向弓步,A,4,8,reverse-lunge,CC0-1.0,37d660a3ce2a27733b77dfe348873eca6a2121fa6bfaa32f3dc8f9f78141637a,核变式与接触后再定能否迁移,未审片
+ex-104,自重侧弓步,A,4,8,lateral-lunge,CC0-1.0,6dbb983b29ddeedac1d2897b11918c9a97c2b2481cb3075b617be20e44df3111,核变式与接触后再定能否迁移,未审片
+ex-107,台阶踏上,B,9,18,step-up,CC0-1.0,9e9bc2ac8e1664fa6fb17b645892253bdcac30b1535faf12cee5441dc8e7d7fb,核变式与接触后再定能否迁移,未审片
+ex-114,双脚跳箱,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-115,负重雪橇推行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-122,腰带深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-061-lesson-1,斜轨腿举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-062-lesson-1,背靠肩垫的杠杆深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-063-lesson-1,面向器械做杠杆深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-064-lesson-1,钟摆深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-091-lesson-1,手脚交替攀爬,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-096-lesson-1,安全杠深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-101-lesson-1,反向哈克深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-078-lesson-1,地雷管深蹲,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-079-lesson-1,悬挂辅助深蹲,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-088-lesson-1,向后拖行,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-leg-curl,坐姿腿弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+prone-leg-curl,俯卧腿弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+dumbbell-rdl,哑铃罗马尼亚硬拉,B,9,18,dumbbell-romanian-deadlift,CC0-1.0,5109a49a3b666b2628a4c9aee0b922c370ce5625679e68a67f598e4fd8ec0447,核变式与接触后再定能否迁移,未审片
+ex-105,健身球仰卧腿弯举,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-106,北欧腿弯举离心下放,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-123,跪姿器械单腿弯举,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-068-lesson-1,臀腿挺身,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+standing-calf-raise,站姿提踵机,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-calf-raise,坐姿提踵,A,4,8,seated-calf-raise,CC0-1.0,e5a891a322afc73262532b4d6b05c4ec57993f4020139d9a3a7d0a84d48fe08d,核器械与膝部接触,未审片
+leg-press-calf-raise,腿举机提踵,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+seated-toe-raise,坐姿抬前脚掌,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-109,扶物自重提踵,A,4,8,standing-calf-raise,CC0-1.0,c9b41a083fdb1244d24e865fadd5e19224a1b3319dde52903ca5357ad6357ab7,补扶物支撑,未审片
+eq-069-lesson-1,负重踝背屈,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-070-lesson-1,近伸膝位水平蹬式提踵,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+eq-087-lesson-1,借体重滚压大腿或小腿肌腹,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+supported-wrist-curl,支撑哑铃屈腕,A,4,8,dumbbell-wrist-curl,CC0-1.0,075caa589efb15b67dc580b66014718ecc120597732d3816e987464a736d4811,站姿改支撑，重核腕轴,未审片
+supported-wrist-extension,支撑哑铃伸腕,A,4,8,dumbbell-reverse-wrist-curl,CC0-1.0,18293e37c3ac1b743cdd0932f74e8f27ab62bacfdbee303587bb458979007122,站姿改支撑，重核腕轴,未审片
+hammer-curl,哑铃锤式弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-088,正握反向杠铃弯举,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-089,杠铃片捏握,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-090,卷腕器收绳,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-111,双侧农夫行走,C,16,32,,,,未选定 GLB，先核免费来源再定自制,未审片
+side-lying-adduction,侧卧下侧腿内收,A,4,8,,,,未选定 GLB，先核免费来源再定自制,未审片
+adduction,坐姿器械髋内收,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片
+ex-108,哥本哈根侧桥,B,9,18,,,,未选定 GLB，先核免费来源再定自制,未审片

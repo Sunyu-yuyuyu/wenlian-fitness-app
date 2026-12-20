@@ -7,18 +7,20 @@ export const typography = {
     color: colors.label,
     fontSize: 34,
     fontWeight: '700',
-    lineHeight: 41,
+    lineHeight: 42,
+    letterSpacing: -0.65,
   },
   title: {
     color: colors.label,
     fontSize: 24,
     fontWeight: '700',
     lineHeight: 31,
+    letterSpacing: -0.35,
   },
   headline: {
     color: colors.label,
     fontSize: 17,
-    fontWeight: '600',
+    fontWeight: '700',
     lineHeight: 22,
   },
   body: {
@@ -37,6 +39,7 @@ export const typography = {
     color: colors.secondaryLabel,
     fontSize: 13,
     fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: 19,
+    letterSpacing: 0.15,
   },
 } as const satisfies Record<string, TextStyle>;

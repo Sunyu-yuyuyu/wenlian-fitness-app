@@ -5,7 +5,9 @@
   "dependencies": {
     "@expo/ui": "~57.0.16",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@tencent-ai/workbuddy-cloud-sdk": "0.1.4-dev.7a7e653.202612091055",
     "expo": "~57.0.20",
+    "expo-blur": "~57.0.2",
     "expo-constants": "~57.0.17",
     "expo-font": "~57.0.3",
     "expo-image": "~57.0.5",
